@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Menu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>🍔 Restaurant Menu</h1>
+    <div class="actions">
+      <button class="toggle-mode">🌙 Dark Mode</button>
+      <button class="toggle-cart">🛒 Cart</button>
+    </div>
+  </header>
+
+  <!-- Category Bar -->
+  <div class="category-bar" id="category-bar">
+    <button class="category-btn active" data-category="all">All</button>
+    <button class="category-btn" data-category="food">Food</button>
+    <button class="category-btn" data-category="drink">Drink</button>
+  </div>
+
+  <!-- Menu Section -->
+  <section class="menu" id="menu">
+    <div class="card" data-category="food">
+      <img src="https://source.unsplash.com/400x300/?burger" alt="Burger">
+      <h3>Cheese Burger</h3>
+      <p>$5.99</p>
+      <button onclick="addToCart('Cheese Burger', 5.99)">Add to Cart</button>
+    </div>
+    <div class="card" data-category="food">
+      <img src="https://source.unsplash.com/400x300/?pizza" alt="Pizza">
+      <h3>Veg Pizza</h3>
+      <p>$7.49</p>
+      <button onclick="addToCart('Veg Pizza', 7.49)">Add to Cart</button>
+    </div>
+    <div class="card" data-category="food">
+      <img src="https://source.unsplash.com/400x300/?pasta" alt="Pasta">
+      <h3>Italian Pasta</h3>
+      <p>$6.20</p>
+      <button onclick="addToCart('Italian Pasta', 6.20)">Add to Cart</button>
+    </div>
+    <div class="card" data-category="drink">
+      <img src="https://source.unsplash.com/400x300/?coffee" alt="Coffee">
+      <h3>Cappuccino</h3>
+      <p>$3.50</p>
+      <button onclick="addToCart('Cappuccino', 3.50)">Add to Cart</button>
+    </div>
+    <div class="card" data-category="drink">
+      <img src="https://source.unsplash.com/400x300/?juice" alt="Juice">
+      <h3>Fresh Orange Juice</h3>
+      <p>$2.80</p>
+      <button onclick="addToCart('Orange Juice', 2.80)">Add to Cart</button>
+    </div>
+  </section>
+
+  <!-- Cart Sidebar -->
+  <aside class="cart" id="cart">
+    <h2>🛒 Cart <button class="close-cart" onclick="closeCart()">✖</button></h2>
+    <div id="cart-items"></div>
+    <p><strong>Total: $<span id="cart-total">0.00</span></strong></p>
+    <button class="checkout">Checkout</button>
+  </aside>
+
+  <!-- Checkout Form -->
+  <div class="checkout-form" id="checkout-form">
+    <h2>Checkout <button class="close-checkout" onclick="closeCheckout()">✖</button></h2>
+    <form id="order-form">
+      <label>Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Table Number:</label>
+      <input type="number" id="table" required min="1">
+
+      <label>Phone (optional):</label>
+      <input type="text" id="phone">
+
+      <label>Special Instructions:</label>
+      <textarea id="notes" rows="3"></textarea>
+
+      <button type="submit">Confirm Order</button>
+      <button type="button" onclick="closeCheckout()">Cancel</button>
+    </form>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
